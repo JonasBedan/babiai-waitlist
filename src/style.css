@@ -2352,9 +2352,18 @@ a:hover {
 /* ---------- desktop: každá kapitola se vejde na jednu obrazovku ---------- */
 
 @media (min-width: 1100px) {
+  /* velikost nadpisu úvodu; podle ní se počítá, jak nízko začne (čárka nad „JÁ“ vyčnívá nad řádek
+     zhruba o pětinu velikosti a nesmí zajet pod „Zapsat se“ v hlavičce) */
+  .intro {
+    --ts: min(10.2vw, 188px);
+    --title-top: max(92px, calc(var(--head-h) + var(--ts) * 0.22));
+  }
+  .intro-stage {
+    padding-top: var(--title-top);
+  }
   .hero-title {
     margin-top: 0;
-    font-size: min(10.2vw, 188px);
+    font-size: var(--ts);
   }
   .deck {
     height: 520px;
@@ -2546,12 +2555,13 @@ a:hover {
   }
   .intro-top {
     position: absolute;
-    inset: 92px 0 auto;
+    inset: var(--title-top) 0 auto;
     opacity: calc(1 - var(--a) * 1.7);
     transform: translateY(calc(var(--a) * -24svh)) scale(calc(1 - var(--a) * 0.08));
   }
+  /* poznámka zůstává v řádku hlavičky, ať nadpis začíná kdekoli */
   .hero-note {
-    top: -54px;
+    top: calc(38px - var(--title-top));
   }
   .intro-scene {
     position: absolute;
@@ -2734,8 +2744,8 @@ a:hover {
 
 /* nízké notebooky */
 @media (min-width: 1100px) and (max-height: 860px) {
-  .hero-title {
-    font-size: min(9.3vw, 161px);
+  .intro {
+    --ts: min(9.3vw, 161px);
   }
 }
 
