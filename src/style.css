@@ -27,6 +27,9 @@
   --red-deep: #a8301f;
   --red-on-dark: #ff8a7a;
   --green: #2c7a50;
+  /* akce „Zapsat se“: akcentová červená, ať se odliší od všeho ostatního (5,1 : 1 s bílým textem) */
+  --cta: var(--red);
+  --cta-hover: var(--red-deep);
 
   /* role, které si kapitoly přepínají */
   --ink: var(--night);
@@ -68,11 +71,13 @@
   --fs-body: 21px;
   --fs-lead: 22px;
   --fs-h3: 25px;
+  --head-h: 72px;
 }
 @media (min-width: 700px) {
   :root {
     --pad: 40px;
     --sheet: 40px;
+    --head-h: 88px;
     --fs-small: 20px;
     --fs-lead: 24px;
     --fs-h3: 28px;
@@ -115,6 +120,7 @@
 html {
   interpolate-size: allow-keywords;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--head-h);
   -webkit-text-size-adjust: 100%;
   font-synthesis: none;
   background: var(--mist);
@@ -196,10 +202,13 @@ a:hover {
 .skip-link:focus {
   top: 12px;
 }
+/* náhled pro připomínky: proužek dole, nahoře je přilepená hlavička */
 .preview-banner {
-  position: relative;
+  position: fixed;
+  inset: auto 0 0;
   z-index: 60;
-  padding: 12px var(--pad);
+  padding: 8px var(--pad) calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -1px 0 var(--line);
   background: var(--cream);
   color: var(--night);
   font-size: var(--fs-small);
@@ -251,27 +260,12 @@ a:hover {
   padding: 0 32px;
   font-size: 20px;
 }
-.pill--light {
-  background: var(--night);
-  color: var(--paper-white);
-}
-.pill--light:hover {
-  background: var(--indigo);
-}
 .pill--dark {
   background: var(--night);
   color: var(--paper-white);
 }
 .pill--dark:hover {
   background: var(--indigo);
-}
-.pill--ghost {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line-strong);
-}
-.pill--ghost:hover {
-  border-color: var(--ink);
 }
 .pill--outline {
   background: transparent;
@@ -282,12 +276,15 @@ a:hover {
   background: var(--ink);
   color: var(--on-ink);
 }
-.pill--head {
-  background: var(--night);
-  color: var(--paper-white);
+.pill--cta {
+  background: var(--cta);
+  color: #fff;
 }
-.pill--head:hover {
-  background: var(--indigo);
+.pill--cta:hover {
+  background: var(--cta-hover);
+}
+.pill--head {
+  min-height: 56px;
 }
 
 /* běžná tlačítka (formulář, ukázka) */
@@ -320,6 +317,16 @@ a:hover {
 .btn-primary:hover {
   background: var(--ink-2);
   border-color: var(--ink-2);
+}
+/* odeslání formuláře je stejná akce jako „Zapsat se“ v hlavičce */
+.waitlist .btn-primary {
+  border-color: var(--cta);
+  background: var(--cta);
+  color: #fff;
+}
+.waitlist .btn-primary:hover {
+  border-color: var(--cta-hover);
+  background: var(--cta-hover);
 }
 .btn-secondary {
   background: transparent;
@@ -1078,15 +1085,22 @@ a:hover {
 /* ---------- hlavička ---------- */
 
 .masthead {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
-  z-index: 20;
+  z-index: 40;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 16px var(--pad);
-  color: var(--ink);
+  height: var(--head-h);
+  padding: 0 var(--pad);
+  color: var(--night);
+  transition: background-color 240ms var(--ease), box-shadow 240ms var(--ease);
+}
+/* jakmile pod hlavičkou jede obsah, dostane papírový podklad a tenkou linku */
+.masthead.is-scrolled {
+  background: var(--paper-white);
+  box-shadow: 0 1px 0 var(--line);
 }
 .logo {
   font: 600 30px / 1 var(--display);
@@ -1096,9 +1110,6 @@ a:hover {
 }
 .logo:hover {
   text-decoration: none;
-}
-.chapter-now {
-  display: none;
 }
 .masthead :focus-visible {
   outline-color: var(--ink);
@@ -1140,7 +1151,7 @@ a:hover {
 }
 
 .mega {
-  font: 600 min(11.6vw, 52px) / 1 var(--display);
+  font: 600 min(10vw, 44px) / 1 var(--display);
   letter-spacing: 0;
   text-transform: uppercase;
   text-wrap: balance;
@@ -1197,7 +1208,7 @@ a:hover {
   margin-top: 12px;
   padding: 0 12px;
   text-align: center;
-  font: 600 min(18.5vw, 84px) / 1.02 var(--display);
+  font: 600 min(14.5vw, 64px) / 1.02 var(--display);
   letter-spacing: -0.005em;
   text-transform: uppercase;
 }
@@ -1222,7 +1233,6 @@ a:hover {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 9deg));
 }
 .fc {
   --k: 0.62;
@@ -1244,9 +1254,6 @@ a:hover {
   width: 140px;
   height: 184px;
   border-radius: 16px;
-}
-.fc--far {
-  opacity: calc(0.55 - var(--a, 0));
 }
 .fc--msg {
   width: 300px;
@@ -1314,16 +1321,10 @@ a:hover {
 
 /* mobil a tablet: karty nad telefonem, telefon z nich vyjíždí */
 @media (max-width: 1099px) {
-  .fc-1 { --x: -33% !important; --y: 4% !important; --rz: -8deg !important; }
-  .fc-3 { --x: 33% !important; --y: 2% !important; --rz: 8deg !important; }
-  .fc-2 { --x: -40% !important; --y: 52% !important; }
-  .fc-4 { --x: 40% !important; --y: 48% !important; }
+  .fc-1 { --x: -34% !important; --y: 6% !important; --rz: -8deg !important; }
+  .fc-4 { --x: 38% !important; --y: 40% !important; }
   .fc-8 { --x: 0% !important; --y: 14% !important; --z: 80px !important; --ry: 0deg !important; --rz: -2deg !important; }
-  .fc-5,
-  .fc-6,
-  .fc-7,
-  .fc-9,
-  .fc-10 {
+  .fc-7 {
     display: none;
   }
 }
@@ -1355,6 +1356,12 @@ a:hover {
 .hero-actions .pill {
   width: 100%;
 }
+/* na mobilu má náhled ukázky vlastní tlačítko „Vyzkoušet ukázku“, druhé by se jen opakovalo */
+@media (max-width: 699px) {
+  .hero-actions {
+    display: none;
+  }
+}
 
 /* lekce: jak to funguje */
 .intro-lessons {
@@ -1362,7 +1369,7 @@ a:hover {
   padding: 0 var(--pad);
 }
 .lessons-mega {
-  font-size: min(11.6vw, 52px);
+  font-size: min(10vw, 44px);
 }
 .steps {
   display: grid;
@@ -1391,13 +1398,28 @@ a:hover {
   display: none;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 24px;
-  margin-top: 24px;
+  gap: 0 24px;
+  margin-top: 28px;
 }
-.lessons-try p {
-  flex: 1 1 18em;
-  font-size: var(--fs-small);
-  color: var(--ink-2);
+.try-note {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  font: 600 34px / 1 'Caveat', var(--sans);
+  color: var(--red-deep);
+  transform: rotate(-2deg);
+  transform-origin: 0 100%;
+}
+.try-arrow {
+  flex: none;
+  width: 104px;
+  height: 52px;
+  margin-bottom: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .lessons-try .link-btn {
   color: var(--ink);
@@ -1406,13 +1428,13 @@ a:hover {
 /* ---------- 02 problém ---------- */
 
 .problem {
-  padding: 88px 0 calc(var(--sheet) + 88px);
+  padding: 72px 0 calc(var(--sheet) + 72px);
 }
 .ml--hit {
   color: var(--red-deep);
 }
 .problem-lead {
-  max-width: 30em;
+  max-width: 24em;
   margin-top: 40px;
   font-size: var(--fs-lead);
   color: var(--ink-2);
@@ -1439,7 +1461,7 @@ a:hover {
   color: var(--ink-3);
 }
 .face h3 {
-  font: 600 34px / 1 var(--display);
+  font: 600 30px / 1 var(--display);
   text-transform: uppercase;
 }
 .face p {
@@ -1450,20 +1472,28 @@ a:hover {
 /* ---------- 03 pravidlo ---------- */
 
 .rule-ch {
-  padding: 88px 0 calc(var(--sheet) + 96px);
+  padding: 72px 0 calc(var(--sheet) + 72px);
+}
+.rule-mega {
+  --hang: 0.92em;
 }
 .rule-mega .ml {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  padding-left: var(--hang);
+}
+.rule-mega .ml:first-child {
+  padding-left: 0;
 }
 .hangup {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 0.82em;
-  height: 0.82em;
+  width: 0.74em;
+  height: 0.74em;
   margin-right: 0.18em;
+  /* velká písmena sedí v řádku níž než jeho střed: ikona na střed verzálek */
+  translate: 0 -0.04em;
   border-radius: 50%;
   background: var(--red);
   color: #fff;
@@ -1478,12 +1508,8 @@ a:hover {
   margin-top: 56px;
 }
 .rule-rest {
-  font: 600 34px / 1.08 var(--display);
-}
-.rule-also {
-  margin-top: 16px;
-  max-width: 26em;
-  color: var(--ink-2);
+  margin-top: 20px;
+  font: 600 28px / 1.12 var(--display);
 }
 .sms {
   margin: 40px 0 0;
@@ -1601,7 +1627,7 @@ a:hover {
 /* ---------- 06 zápis ---------- */
 
 .join {
-  padding: 88px 0 96px;
+  padding: 72px 0 88px;
 }
 .join-grid {
   display: grid;
@@ -1686,17 +1712,8 @@ a:hover {
 }
 .side-title {
   margin-bottom: 16px;
-  font: 600 32px / 1 var(--display);
+  font: 600 28px / 1 var(--display);
   text-transform: uppercase;
-}
-.honest {
-  padding: 28px 24px;
-  border-radius: 28px;
-  background: var(--paper-white);
-  box-shadow: 0 1px 0 rgb(27 35 65 / 0.05), 0 24px 48px -32px var(--shadow);
-}
-.honest p {
-  color: var(--ink-2);
 }
 .faq {
   border-bottom: 1px solid var(--line);
@@ -1849,56 +1866,12 @@ a:hover {
   background-clip: text;
 }
 
-/* plovoucí tlačítko k zápisu */
-.float-cta {
-  position: fixed;
-  left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 64px;
-  padding: 0 28px 0 8px;
-  border-radius: 999px;
-  background: var(--night);
-  color: var(--paper-white);
-  font: 600 20px / 1 var(--sans);
-  text-decoration: none;
-  box-shadow: 0 20px 40px -16px var(--shadow-lg);
-  transform: translateX(-50%);
-  animation: float-in 500ms var(--spring);
-  transition: background-color 240ms var(--ease), color 240ms var(--ease), box-shadow 240ms var(--ease);
-}
-.float-cta[hidden] {
-  display: none;
-}
-.float-cta:hover {
-  text-decoration: none;
-}
-.float-cta-mark {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-}
-.float-cta:focus-visible {
-  outline: 4px solid var(--indigo);
-  outline-offset: 3px;
-}
-@keyframes float-in {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(24px) scale(0.9);
-  }
-}
-
 /* ---------- ikony pro masky ---------- */
 
 /* ---------- 04 pro koho ---------- */
 
 .who {
-  padding: 88px 0 calc(var(--sheet) + 88px);
+  padding: 72px 0 calc(var(--sheet) + 72px);
 }
 .who-grid {
   display: grid;
@@ -1918,7 +1891,7 @@ a:hover {
   padding: 26px 24px 30px;
 }
 .who-body h3 {
-  font: 600 38px / 1 var(--display);
+  font: 600 32px / 1 var(--display);
   text-transform: uppercase;
 }
 .who-body p {
@@ -2243,12 +2216,9 @@ a:hover {
 /* ---------- tablet ---------- */
 
 @media (min-width: 700px) {
-  .masthead {
-    padding: 24px var(--pad);
-  }
   .hero-note {
     position: absolute;
-    top: 38px;
+    top: 34px;
     left: 50%;
     z-index: 21;
     width: max-content;
@@ -2260,7 +2230,7 @@ a:hover {
     padding-top: 112px;
   }
   .hero-title {
-    font-size: 10.4vw;
+    font-size: 8.6vw;
   }
   .hero-title-line {
     display: inline;
@@ -2291,7 +2261,7 @@ a:hover {
   }
   .mega,
   .lessons-mega {
-    font-size: 84px;
+    font-size: 64px;
   }
   .problem,
   .rule-ch,
@@ -2320,7 +2290,7 @@ a:hover {
     grid-template-columns: 1fr 1fr;
   }
   .who-body h3 {
-    font-size: 40px;
+    font-size: 34px;
   }
   .audience-opts {
     grid-template-columns: 1fr 1fr;
@@ -2335,7 +2305,7 @@ a:hover {
 @media (min-width: 1100px) {
   .hero-title {
     margin-top: 0;
-    font-size: min(10.2vw, 188px);
+    font-size: min(7.4vw, 128px);
   }
   .deck {
     height: 520px;
@@ -2343,14 +2313,13 @@ a:hover {
   .fc {
     --k: 1;
   }
-  .fc--far,
-  .fc--video {
+  .fc-7 {
     display: block;
   }
   /* nadpisy se řídí i výškou obrazovky, ať se kapitola vejde */
   .mega,
   .lessons-mega {
-    font-size: min(7.4vw, 11.5svh, 124px);
+    font-size: min(5.4vw, 9svh, 92px);
   }
   .ml--i1 { padding-left: 8%; }
   .ml--i2 { padding-left: 18%; }
@@ -2380,7 +2349,7 @@ a:hover {
   .problem .mega {
     grid-column: 1;
     grid-row: 2 / 4;
-    font-size: min(6.4vw, 11svh, 112px);
+    font-size: min(4.8vw, 8.4svh, 84px);
   }
   .problem-lead {
     grid-column: 2;
@@ -2426,12 +2395,12 @@ a:hover {
     align-items: center;
   }
   .rule-mega {
-    font-size: min(6vw, 9.5svh, 104px);
+    font-size: min(4.8vw, 8.4svh, 84px);
   }
   .rule-rest {
-    margin-top: 28px;
-    font-size: min(2.6vw, 4.2svh, 40px);
-    max-width: 16em;
+    margin-top: 24px;
+    font-size: min(2vw, 3.4svh, 30px);
+    max-width: 18em;
   }
   .card-wrap {
     justify-items: start;
@@ -2440,10 +2409,6 @@ a:hover {
   .rule-sms {
     margin-top: 28px;
     max-width: 560px;
-  }
-  .rule-sms .rule-also {
-    margin-top: 0;
-    font-size: var(--fs-small);
   }
   .rule-sms .sms {
     margin-top: 14px;
@@ -2464,7 +2429,7 @@ a:hover {
 
   /* pro koho */
   .who-mega {
-    font-size: min(5.6vw, 9.5svh, 100px);
+    font-size: min(4.6vw, 8svh, 80px);
   }
   .who-grid {
     margin-top: 40px;
@@ -2480,17 +2445,11 @@ a:hover {
     align-items: center;
   }
   .join-mega {
-    font-size: min(6.4vw, 10svh, 112px);
+    font-size: min(4.8vw, 8.4svh, 84px);
   }
   .join-side {
     padding-top: 0;
     gap: 40px;
-  }
-  .join .honest {
-    padding: 22px 24px;
-  }
-  .join .honest p {
-    font-size: var(--fs-small);
   }
   .join .side-title {
     font-size: 28px;
@@ -2511,19 +2470,16 @@ a:hover {
   .join-form {
     margin-top: 28px;
   }
-  .float-cta {
-    left: 32px;
-    bottom: 32px;
-    transform: none;
-  }
 }
 
 /* ---------- desktop: úvod jako scéna, kterou posouvání přehraje ---------- */
 
 @media (min-width: 1100px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  /* spodní okraj o výšce přesahu další kapitoly: scéna se zastaví nad ním a další list nezakryje text lekcí */
   .intro {
     height: 300vh;
-    padding: 0;
+    padding: 0 0 var(--sheet);
+    background: var(--sky);
   }
   .intro-stage {
     --a: 0;
@@ -2563,7 +2519,8 @@ a:hover {
     left: 50%;
     top: 50%;
     margin: 0;
-    transform: translate(-50%, -50%) translate(calc(var(--b) * 22vw), calc((1 - var(--a)) * var(--drop)))
+    transform: translate(-50%, -50%)
+      translate(calc(var(--b) * 22vw), calc((1 - var(--a)) * var(--drop) + var(--b) * var(--lift, 0px)))
       scale(calc(var(--ps, 1) * (0.94 + var(--a) * 0.06)));
   }
   .phone {
@@ -2598,6 +2555,17 @@ a:hover {
   .lessons-try {
     display: flex;
   }
+  .lessons-try .try-note {
+    flex-basis: 100%;
+  }
+  /* když telefon dojede, párkrát kolem něj projde jemná vlna: dá se na něj klepat. Po prvním klepnutí přestane. */
+  .is-lessons .phone {
+    animation: try-pulse 1800ms var(--ease) 700ms 3 backwards;
+  }
+  .is-lessons .phone:focus-within,
+  .is-lessons .phone:active {
+    animation: none;
+  }
   .hero-foot {
     position: absolute;
     inset: auto 0 40px;
@@ -2616,7 +2584,6 @@ a:hover {
     }
     /* hovor je hlavní věta úvodu: nesmí zajet pod telefon */
     .fc-8 { --x: 29% !important; }
-    .fc-9 { --x: 31% !important; }
   }
   /* nízké notebooky: karty výš a menší, ať nesahají do textu pod nimi */
   @media (max-height: 820px) {
@@ -2630,9 +2597,6 @@ a:hover {
   @media (max-width: 1299px) {
     .fc {
       --k: 0.8;
-    }
-    .fc-10 {
-      display: none;
     }
     .fc-8 { --x: 32% !important; }
     .fc-7 { --x: -31% !important; }
@@ -2668,7 +2632,7 @@ a:hover {
     outline-color: var(--ink);
   }
   .lessons-mega {
-    font-size: min(5vw, 9svh, 92px);
+    font-size: min(4.2vw, 7.6svh, 76px);
   }
   .intro-lessons .steps {
     grid-template-columns: 1fr;
@@ -2686,7 +2650,7 @@ a:hover {
   }
   @media (max-height: 820px) {
     .lessons-mega {
-      font-size: min(5vw, 8svh, 92px);
+      font-size: min(4.2vw, 7svh, 76px);
     }
     .intro-lessons .steps {
       margin-top: 16px;
@@ -2717,12 +2681,22 @@ a:hover {
 /* nízké notebooky */
 @media (min-width: 1100px) and (max-height: 860px) {
   .hero-title {
-    font-size: min(9.3vw, 161px);
+    font-size: min(6.8vw, 112px);
   }
 }
 
 /* ---------- pohyb ---------- */
 
+@keyframes try-pulse {
+  from {
+    outline: 4px solid rgb(199 58 44 / 0.75);
+    outline-offset: 4px;
+  }
+  to {
+    outline: 4px solid rgb(199 58 44 / 0);
+    outline-offset: 30px;
+  }
+}
 @keyframes fade-in {
   from { opacity: 0; }
 }
@@ -2744,14 +2718,6 @@ a:hover {
     transform: translateY(0.25em);
   }
 }
-@keyframes float-in {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-    scale: 0.9;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .hero-title-line {
     animation: title-in 1000ms var(--ease) backwards;
@@ -2826,9 +2792,6 @@ a:hover {
   .print-card-face {
     inset: 8mm;
   }
-  .float-cta {
-    display: none !important;
-  }
 }
 
 /* ---------- stránka zásad ---------- */
@@ -2844,10 +2807,6 @@ a:hover {
 }
 .legal .masthead :focus-visible {
   outline-color: var(--ink);
-}
-.legal .pill--head {
-  background: var(--night);
-  color: var(--paper-white);
 }
 .prose {
   max-width: 760px;

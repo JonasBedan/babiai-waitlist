@@ -18,6 +18,10 @@ export const onAudience = (fn) => listeners.push(fn);
 
 export function initAudience() {
   const buttons = document.querySelectorAll('[data-audience]');
+  // Předvybraný je senior (jednodušší start, nic se nemusí rozhodovat). Do dat ale jde 'unknown',
+  // dokud čtenář sám neklepne, ať zůstane poznat, kdo volbu opravdu udělal.
+  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.audience === 'senior')));
+  document.getElementById('lead').textContent = LEAD.senior;
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
       current = btn.dataset.audience;

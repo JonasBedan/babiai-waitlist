@@ -1,5 +1,5 @@
 // Pohyb stránky: úvodní scéna (z noci vyjede telefon s ukázkou), odhalování kapitol,
-// plovoucí tlačítko k zápisu, tisk kartičky. Jen transform, opacity a barva pozadí.
+// hlavička, tisk kartičky. Jen transform, opacity a barva pozadí.
 // Na malých a nízkých obrazovkách a při prefers-reduced-motion je úvod obyčejně pod sebou.
 import { tileUrl } from './patterns.js';
 import { track } from './track.js';
@@ -13,22 +13,13 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 function initIntro() {
   const intro = document.querySelector('.intro');
   const stage = intro?.querySelector('.intro-stage');
-  const deck = intro?.querySelector('.deck-inner');
   const title = intro?.querySelector('.hero-title');
   const phone = intro?.querySelector('.phone');
   if (!intro || !stage) return;
   let raf = 0;
-  let mx = 0;
-  let my = 0;
-  let tx = 0;
-  let ty = 0;
 
   const frame = () => {
     raf = 0;
-    mx += (tx - mx) * 0.08;
-    my += (ty - my) * 0.08;
-    deck?.style.setProperty('--mx', mx.toFixed(4));
-    deck?.style.setProperty('--my', my.toFixed(4));
     if (sceneMQ.matches) {
       const r = intro.getBoundingClientRect();
       const span = r.height - innerHeight;
@@ -47,6 +38,11 @@ function initIntro() {
         // + kus na dotažnice (J, čárka) pod řádkem
         const want = top + title.offsetHeight * 1.09 + 40 + innerHeight * 0.09;
         stage.style.setProperty('--drop', `${Math.round(want - (innerHeight - h) / 2)}px`);
+        // vedle lekcí nesmí telefon zajet pod hlavičku (na nízkých noteboocích by ho zakrylo „Zapsat se“):
+        // posunout níž, ale jen o tolik, kolik je místa dole
+        const head = document.querySelector('.masthead')?.offsetHeight || 0;
+        const free = (innerHeight - phone.offsetHeight * ps) / 2;
+        stage.style.setProperty('--lift', `${Math.round(Math.max(0, Math.min(head + 8 - free, free)))}px`);
       }
       stage.style.setProperty('--a', a.toFixed(4));
       stage.style.setProperty('--b', b.toFixed(4));
@@ -58,30 +54,18 @@ function initIntro() {
     } else {
       stage.style.removeProperty('--ps');
       stage.style.removeProperty('--drop');
+      stage.style.removeProperty('--lift');
       stage.style.removeProperty('--a');
       stage.style.removeProperty('--b');
       stage.style.removeProperty('--c');
       stage.style.removeProperty('--d');
       stage.classList.remove('is-past', 'is-lessons');
     }
-    if (Math.abs(tx - mx) > 0.001 || Math.abs(ty - my) > 0.001) request();
   };
   const request = () => {
     if (!raf) raf = requestAnimationFrame(frame);
   };
 
-  if (!reduce.matches) {
-    addEventListener(
-      'pointermove',
-      (e) => {
-        if (e.pointerType !== 'mouse') return;
-        tx = e.clientX / innerWidth - 0.5;
-        ty = e.clientY / innerHeight - 0.5;
-        request();
-      },
-      { passive: true },
-    );
-  }
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   sceneMQ.addEventListener('change', request);
@@ -134,32 +118,23 @@ function initReveal() {
   items.forEach((el) => io.observe(el));
 }
 
-// ---------- plovoucí tlačítko: jen mimo úvod a zápis, barvou se přizpůsobí kapitole pod sebou ----------
-function initFloat() {
-  const cta = document.querySelector('.float-cta');
-  if (!cta) return;
-  const hide = new Set();
+// ---------- hlavička: na začátku průhledná, jakmile pod ní jede obsah, dostane podklad ----------
+// Ve scéně úvodu na desktopu pod hlavičkou nic nejede (scéna stojí), podklad naskočí, až se scéna rozjede pryč.
+function initMasthead() {
+  const head = document.querySelector('.masthead');
+  const intro = document.querySelector('.intro');
+  if (!head) return;
   const sync = () => {
-    cta.hidden = hide.size > 0 || document.documentElement.classList.contains('stage-locked');
+    let under = scrollY > 8;
+    if (under && intro && sceneMQ.matches) {
+      const gap = parseFloat(getComputedStyle(intro).paddingBottom) || 0;
+      under = intro.getBoundingClientRect().bottom - gap < innerHeight + 1;
+    }
+    head.classList.toggle('is-scrolled', under);
   };
-  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => (e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)));
-    sync();
-  });
-  document.querySelectorAll('.intro, .join, .site-footer').forEach((el) => io.observe(el));
-
-  const under = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) cta.dataset.on = e.target.dataset.tone;
-      }),
-    { rootMargin: '-92% 0px 0px 0px' },
-  );
-  document.querySelectorAll('[data-chapter]').forEach((ch) => {
-    ch.dataset.tone = ch.classList.contains('ch--indigo') ? 'dark' : 'light';
-    under.observe(ch);
-  });
+  addEventListener('resize', sync);
+  addEventListener('scroll', sync, { passive: true });
+  sync();
 }
 
 function initWordmark() {
@@ -179,7 +154,7 @@ function initPrint() {
 export function initScene() {
   initIntro();
   initReveal();
-  initFloat();
+  initMasthead();
   initWordmark();
   initPrint();
 }

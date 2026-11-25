@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&family=Newsreader:opsz,wght@6..72,500..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&family=Caveat:wght@600&family=Newsreader:opsz,wght@6..72,500..700&display=swap"
     />
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.js"></script>
@@ -40,13 +40,10 @@
       Náhled pro připomínky. Formulář zatím nic neukládá, e-mail sem klidně nepište.
     </p>
 
-    <!-- Hlavička: logo, kapitola, kde právě jste, a zápis -->
-    <header class="masthead" data-theme="dark">
+    <!-- Hlavička: logo a zápis. Zůstává nahoře po celé stránce, „Zapsat se“ je vždy na stejném místě. -->
+    <header class="masthead">
       <a class="logo" href="./" aria-label="AI vnuk, úvod">AI vnuk</a>
-      <p class="chapter-now" aria-hidden="true">
-        <span class="chapter-now-num">00</span><span class="chapter-now-name">Úvod</span>
-      </p>
-      <a class="pill pill--head" href="#zapis" data-jump-form>Zapsat se</a>
+      <a class="pill pill--cta pill--head" href="#zapis" data-jump-form>Zapsat se</a>
     </header>
 
     <main id="obsah">
@@ -65,11 +62,7 @@
             <div class="deck" aria-hidden="true">
               <div class="deck-inner">
                 <div class="fc fc-1 fc--tile" style="--x: -40%; --y: 0%; --z: -260px; --ry: 18deg; --rz: -6deg; --sx: -1" data-mt="rozeta indigo"></div>
-                <div class="fc fc-2 fc--tile fc--sm" style="--x: -18%; --y: 40%; --z: -120px; --ry: 12deg; --rz: 5deg; --sx: -1" data-mt="kostka cervena"></div>
-                <div class="fc fc-3 fc--tile" style="--x: 37%; --y: -2%; --z: -300px; --ry: -20deg; --rz: 7deg; --sx: 1" data-mt="usponek indigo"></div>
                 <div class="fc fc-4 fc--tile fc--sm" style="--x: 44%; --y: 36%; --z: -80px; --ry: -14deg; --rz: -4deg; --sx: 1" data-mt="srdce cervena"></div>
-                <div class="fc fc-5 fc--tile fc--sm fc--far" style="--x: -16%; --y: -8%; --z: -420px; --ry: 0deg; --rz: 3deg; --sx: -1" data-mt="hrasek krem"></div>
-                <div class="fc fc-6 fc--tile fc--far" style="--x: 16%; --y: 30%; --z: -360px; --ry: -6deg; --rz: -8deg; --sx: 1" data-mt="kvitek indigo"></div>
 
                 <article class="fc fc-7 fc--msg" style="--x: -27%; --y: 18%; --z: -40px; --ry: 16deg; --rz: -3deg; --sx: -1">
                   <p class="msg-kind">SMS z&nbsp;neznámého čísla</p>
@@ -80,16 +73,6 @@
                   <p class="msg-kind"><span class="live-dot"></span>Příchozí hovor</p>
                   <p class="msg-who">Neznámé číslo</p>
                   <p class="msg-body msg-body--quote">„Babi? Ahoj, to jsem já, Tomáš.“</p>
-                  <p class="stamp">Podvod</p>
-                </article>
-                <article class="fc fc-9 fc--msg" style="--x: 30%; --y: 0%; --z: -160px; --ry: -18deg; --rz: 4deg; --sx: 1">
-                  <p class="msg-kind">Volá „vaše banka“</p>
-                  <p class="msg-body">Někdo vám bere peníze. Převeďte je hned na bezpečný účet.</p>
-                  <p class="stamp">Podvod</p>
-                </article>
-                <article class="fc fc-10 fc--msg fc--video" style="--x: -36%; --y: 34%; --z: -200px; --ry: 22deg; --rz: 4deg; --sx: -1">
-                  <p class="msg-kind">Video na Facebooku</p>
-                  <p class="msg-body">Známá tvář doporučuje investici se zaručeným výnosem 8&nbsp;% měsíčně.</p>
                   <p class="stamp">Podvod</p>
                 </article>
               </div>
@@ -120,12 +103,10 @@
 
           <div class="hero-foot">
             <p class="hero-sub">
-              Takhle dnes začíná podvod. Hlas vašeho vnuka umí počítač napodobit z&nbsp;pár vteřin videa. AI vnuk vás krátkými
-              lekcemi v&nbsp;češtině naučí poznat falešný hovor, zprávu i&nbsp;video.
+              Takhle dnes začíná podvod. Krátké lekce v&nbsp;češtině vás naučí poznat falešný hovor, zprávu i&nbsp;video.
             </p>
             <div class="hero-actions">
-              <a class="pill pill--light pill--lg" href="#zapis" data-jump-form>Zapsat se</a>
-              <a class="pill pill--ghost pill--lg" href="#ukazka" data-jump-demo>Vyzkoušet ukázku<span data-icon="ArrowDown" data-size="22"></span></a>
+              <a class="pill pill--dark pill--lg" href="#ukazka" data-jump-demo>Vyzkoušet ukázku<span data-icon="ArrowDown" data-size="22"></span></a>
             </div>
           </div>
 
@@ -138,19 +119,25 @@
             <ol class="steps">
               <li class="step step--done">
                 <h3>Krátké lekce</h3>
-                <p>Tři až pět minut, jeden příběh, jedno pravidlo. Nic se nepamatuje nazpaměť.</p>
+                <p>Tři až pět minut. Nic se neučíte nazpaměť.</p>
               </li>
               <li class="step step--locked">
                 <h3>Odemykání po krocích</h3>
-                <p>Hry a&nbsp;cvičení s&nbsp;AI se otevírají postupně, aby toho nebylo moc najednou.</p>
+                <p>Další lekce se otevírají postupně.</p>
               </li>
               <li class="step step--skipped">
                 <h3>Přeskočte, co už umíte</h3>
-                <p>Krátký test a&nbsp;jdete dál. Přeskočené lekce zůstanou na cestě.</p>
+                <p>Krátký test a&nbsp;jdete dál.</p>
               </li>
             </ol>
             <div class="lessons-try">
-              <p>Ukázka vpravo je živá. Projděte si lekci a&nbsp;pak zkuste přeskočit zamčenou.</p>
+              <p class="try-note">
+                Zkuste si to, telefon je živý
+                <svg class="try-arrow" viewBox="0 0 120 60" aria-hidden="true">
+                  <path d="M4 40 C 30 58, 70 54, 108 20" />
+                  <path d="M92 18 L 109 19 L 104 35" />
+                </svg>
+              </p>
               <button type="button" class="link-btn" data-demo-reset>
                 <span data-icon="RotateCcw" data-size="20"></span>Začít ukázku znovu
               </button>
@@ -171,8 +158,7 @@
             <span class="ml ml--hit">A&nbsp;není to on.</span>
           </h2>
           <p class="problem-lead" data-reveal>
-            Umělá inteligence dnes napodobí hlas z&nbsp;pár vteřin videa na sociálních sítích, napíše zprávu jako vaše
-            dítě a&nbsp;vyrobí video se známou tváří. Podvodníci to vědí. Poznat to jde, když víte, na co se dívat.
+            Umělá inteligence napodobí hlas, zprávu i&nbsp;tvář. Poznat to jde, když víte, na co se dívat.
           </p>
           <ol class="faces">
             <li class="face" data-reveal>
@@ -202,13 +188,12 @@
             <div class="rule-left">
             <h2 id="rule-title" class="mega rule-mega" data-reveal="lines">
               <span class="ml"><span class="hangup" aria-hidden="true"><span data-icon="Phone" data-size="48"></span></span>Zavěste.</span>
-              <span class="ml ml--i1">Zavolejte</span>
-              <span class="ml ml--i2">zpátky.</span>
+              <span class="ml">Zavolejte</span>
+              <span class="ml">zpátky.</span>
             </h2>
-            <p class="rule-rest" data-reveal>Na číslo, které máte v&nbsp;telefonu uložené.</p>
+            <p class="rule-rest" data-reveal>Na číslo, které máte v&nbsp;telefonu uložené. Platí i&nbsp;pro zprávy.</p>
 
             <div class="rule-sms" data-reveal>
-              <p class="rule-also">Platí i&nbsp;pro zprávy. Neodpovídejte na nové číslo, napište na to, které znáte.</p>
               <figure class="sms">
                 <figcaption class="sms-label">SMS z&nbsp;neznámého čísla</figcaption>
                 <p class="sms-bubble">
@@ -219,7 +204,7 @@
                   <span class="trap-icon" aria-hidden="true"><span data-icon="TriangleAlert" data-size="24"></span></span>
                   <div>
                     <p class="trap-title">Pozor, past</p>
-                    <p>Podtržené jsou dvě věci, které by vás měly zastavit: nové číslo a&nbsp;peníze ještě dnes.</p>
+                    <p>Nové číslo a&nbsp;peníze ještě dnes.</p>
                   </div>
                 </div>
               </figure>
@@ -310,17 +295,24 @@
             </div>
           </div>
 
-          <aside class="join-side" aria-label="Poctivě o stavu projektu a časté otázky">
-            <div class="honest">
-              <h2 class="side-title">Poctivě o&nbsp;stavu projektu</h2>
-              <p>
-                Aplikace se teprve staví. To, co vidíte na stránce, je ukázka a&nbsp;umí jen pár lekcí. AI se může mýlit
-                a&nbsp;žádná aplikace nenahradí zdravý rozum. Nejsme banka ani policie. [DOPLNIT: kdo za projektem stojí]
-              </p>
-            </div>
+          <aside class="join-side" aria-labelledby="faq-title">
             <div class="faq-wrap">
-              <h2 class="side-title">Časté otázky</h2>
+              <h2 class="side-title" id="faq-title">Časté otázky</h2>
               <div class="faq">
+                <details open>
+                  <summary>Je aplikace hotová?</summary>
+                  <p>
+                    Teprve se staví. Ukázka na stránce umí jen pár lekcí. AI se může mýlit a&nbsp;žádná aplikace
+                    nenahradí zdravý rozum. Nejsme banka ani policie. [DOPLNIT: kdo za projektem stojí]
+                  </p>
+                </details>
+                <details>
+                  <summary>Jak lekce fungují?</summary>
+                  <p>
+                    Každá lekce má tři až pět minut, jeden příběh a&nbsp;jedno pravidlo. Hry a&nbsp;cvičení s&nbsp;AI se
+                    otevírají postupně, aby toho nebylo moc najednou. Co už umíte, přeskočíte po krátkém testu.
+                  </p>
+                </details>
                 <details>
                   <summary>Kolik to bude stát?</summary>
                   <p>[DOPLNIT]</p>
@@ -362,10 +354,5 @@
       <p class="wordmark" aria-hidden="true"><span>AI vnuk</span></p>
     </footer>
 
-    <!-- plovoucí tlačítko k zápisu -->
-    <a class="float-cta" href="#zapis" data-jump-form hidden>
-      <span class="float-cta-mark" data-mt="hrasek indigo 0.7" aria-hidden="true"></span>
-      <span class="float-cta-label">Zapsat se</span>
-    </a>
   </body>
 </html>
