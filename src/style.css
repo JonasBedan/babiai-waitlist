@@ -139,6 +139,7 @@ h3 {
   margin: 0;
   font-weight: 400;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 h3 {
   font: 700 var(--fs-h3) / 1.25 var(--sans);
@@ -267,6 +268,14 @@ a:hover {
 .pill--dark:hover {
   background: var(--indigo);
 }
+.pill--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.pill--ghost:hover {
+  border-color: var(--ink);
+}
 .pill--outline {
   background: transparent;
   color: var(--ink);
@@ -377,6 +386,10 @@ a:hover {
 .waitlist {
   display: grid;
   gap: 20px;
+}
+/* po odeslání se formulář schová (display: grid by jinak atribut hidden přebil) */
+.waitlist[hidden] {
+  display: none;
 }
 .field {
   display: grid;
@@ -1093,7 +1106,7 @@ a:hover {
   align-items: center;
   gap: 16px;
   height: var(--head-h);
-  padding: 0 var(--pad);
+  padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
   color: var(--night);
   transition: background-color 240ms var(--ease), box-shadow 240ms var(--ease);
 }
@@ -1103,6 +1116,9 @@ a:hover {
   box-shadow: 0 1px 0 var(--line);
 }
 .logo {
+  display: inline-block;
+  margin-block: -8px;
+  padding-block: 8px;
   font: 600 30px / 1 var(--display);
   letter-spacing: 0;
   color: inherit;
@@ -1144,6 +1160,13 @@ a:hover {
   margin-bottom: 32px;
   font-size: var(--fs-small);
   color: var(--ink-2);
+}
+.ch-label > span:first-child {
+  flex: none;
+  white-space: nowrap;
+}
+.ch-label > span:last-child {
+  text-align: right;
 }
 .ch-label .num {
   font: 600 22px / 1 var(--display);
@@ -1208,7 +1231,7 @@ a:hover {
   margin-top: 12px;
   padding: 0 12px;
   text-align: center;
-  font: 600 min(14.5vw, 64px) / 1.02 var(--display);
+  font: 600 min(18.5vw, 84px) / 1.02 var(--display);
   letter-spacing: -0.005em;
   text-transform: uppercase;
 }
@@ -1233,6 +1256,7 @@ a:hover {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 9deg));
 }
 .fc {
   --k: 0.62;
@@ -1254,6 +1278,9 @@ a:hover {
   width: 140px;
   height: 184px;
   border-radius: 16px;
+}
+.fc--far {
+  opacity: calc(0.55 - var(--a, 0));
 }
 .fc--msg {
   width: 300px;
@@ -1321,10 +1348,16 @@ a:hover {
 
 /* mobil a tablet: karty nad telefonem, telefon z nich vyjíždí */
 @media (max-width: 1099px) {
-  .fc-1 { --x: -34% !important; --y: 6% !important; --rz: -8deg !important; }
-  .fc-4 { --x: 38% !important; --y: 40% !important; }
+  .fc-1 { --x: -33% !important; --y: 4% !important; --rz: -8deg !important; }
+  .fc-3 { --x: 33% !important; --y: 2% !important; --rz: 8deg !important; }
+  .fc-2 { --x: -40% !important; --y: 52% !important; }
+  .fc-4 { --x: 40% !important; --y: 48% !important; }
   .fc-8 { --x: 0% !important; --y: 14% !important; --z: 80px !important; --ry: 0deg !important; --rz: -2deg !important; }
-  .fc-7 {
+  .fc-5,
+  .fc-6,
+  .fc-7,
+  .fc-9,
+  .fc-10 {
     display: none;
   }
 }
@@ -1343,12 +1376,6 @@ a:hover {
   margin-top: 40px;
   padding: 0 var(--pad);
 }
-.hero-sub {
-  max-width: 30em;
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--ink-2);
-}
 .hero-actions {
   display: grid;
   gap: 10px;
@@ -1365,7 +1392,7 @@ a:hover {
 
 /* lekce: jak to funguje */
 .intro-lessons {
-  margin-top: 88px;
+  margin-top: 64px;
   padding: 0 var(--pad);
 }
 .lessons-mega {
@@ -1561,25 +1588,28 @@ a:hover {
 /* kartička k telefonu: kus papíru s okrajem z modrotisku */
 .card-wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 28px;
 }
+/* aspect-ratio je jen nejmenší výška: obsah je v toku, takže delší text kartičku prodlouží, místo aby se usekl */
 .print-card {
   position: relative;
+  display: grid;
   width: min(100%, 520px);
   aspect-ratio: 148 / 105;
   border-radius: 18px;
-  overflow: hidden;
   box-shadow: 0 2px 0 rgb(16 22 49 / 0.06), 0 40px 70px -36px var(--shadow);
   transform: rotate(-2.5deg);
 }
 .print-card-edge {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
 }
 .print-card-face {
-  position: absolute;
-  inset: 22px;
+  position: relative;
+  margin: 22px;
   display: flex;
   flex-direction: column;
   padding: 20px 24px;
@@ -1588,12 +1618,16 @@ a:hover {
   color: var(--indigo-deep);
 }
 .print-card-top {
+  /* vpravo nahoře je „AI vnuk“ */
+  padding-right: 4.6em;
   font-size: 18px;
+  line-height: 1.3;
   color: var(--ink-3);
 }
 .print-card-rule {
   margin-top: auto;
-  font: 600 clamp(32px, 9vw, 52px) / 1.02 var(--display);
+  padding-top: 12px;
+  font: 600 clamp(30px, 8.4vw, 52px) / 1.02 var(--display);
   text-transform: uppercase;
 }
 .print-card-rest {
@@ -1627,7 +1661,7 @@ a:hover {
 /* ---------- 06 zápis ---------- */
 
 .join {
-  padding: 72px 0 88px;
+  padding: 72px 0 48px;
 }
 .join-grid {
   display: grid;
@@ -1776,7 +1810,7 @@ a:hover {
   block-size: auto;
 }
 .faq details p {
-  padding: 0 64px 24px 0;
+  padding: 0 0 24px;
   color: var(--ink-2);
 }
 
@@ -1819,7 +1853,7 @@ a:hover {
 
 .site-footer {
   position: relative;
-  padding: 56px 0 0;
+  padding: 32px 0 0;
   background: var(--mist);
   color: var(--ink-2);
   font-size: var(--fs-small);
@@ -2216,21 +2250,11 @@ a:hover {
 /* ---------- tablet ---------- */
 
 @media (min-width: 700px) {
-  .hero-note {
-    position: absolute;
-    top: 34px;
-    left: 50%;
-    z-index: 21;
-    width: max-content;
-    max-width: 40vw;
-    padding: 0;
-    transform: translateX(-50%);
-  }
   .intro-stage {
     padding-top: 112px;
   }
   .hero-title {
-    font-size: 8.6vw;
+    font-size: 10.4vw;
   }
   .hero-title-line {
     display: inline;
@@ -2245,10 +2269,8 @@ a:hover {
     margin-top: -150px;
   }
   .hero-foot {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 40px;
-    margin-top: 56px;
+    justify-items: center;
+    margin-top: 48px;
   }
   .hero-actions {
     display: flex;
@@ -2283,8 +2305,9 @@ a:hover {
     grid-row: auto;
     margin-bottom: 20px;
   }
+  /* vedle sebe, jen když se obě tlačítka vejdou celá */
   .card-actions {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   }
   .who-grid {
     grid-template-columns: 1fr 1fr;
@@ -2298,6 +2321,32 @@ a:hover {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .faq details p {
+    padding-right: 64px;
+  }
+}
+
+/* telefon na šířku a jiné nízké obrazovky: hlavička nesmí ukrojit čtvrtinu výšky */
+@media (max-height: 520px) {
+  :root {
+    --head-h: 68px;
+  }
+  .intro-stage {
+    padding-top: 84px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero-note {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    z-index: 21;
+    width: max-content;
+    max-width: 40vw;
+    padding: 0;
+    transform: translateX(-50%);
+  }
 }
 
 /* ---------- desktop: každá kapitola se vejde na jednu obrazovku ---------- */
@@ -2305,7 +2354,7 @@ a:hover {
 @media (min-width: 1100px) {
   .hero-title {
     margin-top: 0;
-    font-size: min(7.4vw, 128px);
+    font-size: min(10.2vw, 188px);
   }
   .deck {
     height: 520px;
@@ -2313,7 +2362,8 @@ a:hover {
   .fc {
     --k: 1;
   }
-  .fc-7 {
+  .fc--far,
+  .fc--video {
     display: block;
   }
   /* nadpisy se řídí i výškou obrazovky, ať se kapitola vejde */
@@ -2520,7 +2570,7 @@ a:hover {
     top: 50%;
     margin: 0;
     transform: translate(-50%, -50%)
-      translate(calc(var(--b) * 22vw), calc((1 - var(--a)) * var(--drop) + var(--b) * var(--lift, 0px)))
+      translate(calc(var(--b) * min(22vw, 360px)), calc((1 - var(--a)) * var(--drop) + var(--b) * var(--lift, 0px)))
       scale(calc(var(--ps, 1) * (0.94 + var(--a) * 0.06)));
   }
   .phone {
@@ -2573,8 +2623,8 @@ a:hover {
     opacity: calc(1 - var(--a) * 2.2);
     transform: translateY(calc(var(--a) * 60px));
   }
-  .hero-sub {
-    max-width: min(21em, calc(50vw - 188px * var(--ps, 1) - var(--pad) - 40px));
+  .hero-actions {
+    justify-self: end;
   }
   /* úzké desktopy: tlačítka pod sebou, ať nezajedou pod telefon; karty menší, ať nesahají do textu */
   @media (max-width: 1499px) {
@@ -2584,6 +2634,7 @@ a:hover {
     }
     /* hovor je hlavní věta úvodu: nesmí zajet pod telefon */
     .fc-8 { --x: 29% !important; }
+    .fc-9 { --x: 31% !important; }
   }
   /* nízké notebooky: karty výš a menší, ať nesahají do textu pod nimi */
   @media (max-height: 820px) {
@@ -2597,6 +2648,9 @@ a:hover {
   @media (max-width: 1299px) {
     .fc {
       --k: 0.8;
+    }
+    .fc-10 {
+      display: none;
     }
     .fc-8 { --x: 32% !important; }
     .fc-7 { --x: -31% !important; }
@@ -2681,7 +2735,7 @@ a:hover {
 /* nízké notebooky */
 @media (min-width: 1100px) and (max-height: 860px) {
   .hero-title {
-    font-size: min(6.8vw, 112px);
+    font-size: min(9.3vw, 161px);
   }
 }
 
@@ -2790,7 +2844,7 @@ a:hover {
     transform: none;
   }
   .print-card-face {
-    inset: 8mm;
+    margin: 8mm;
   }
 }
 
@@ -2814,7 +2868,8 @@ a:hover {
   padding-bottom: 96px;
 }
 .prose h1 {
-  font: 600 56px / 1.02 var(--display);
+  font: 600 clamp(34px, 9.6vw, 56px) / 1.02 var(--display);
+  overflow-wrap: break-word;
   text-transform: uppercase;
   margin-bottom: 16px;
 }

@@ -13,13 +13,22 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 function initIntro() {
   const intro = document.querySelector('.intro');
   const stage = intro?.querySelector('.intro-stage');
+  const deck = intro?.querySelector('.deck-inner');
   const title = intro?.querySelector('.hero-title');
   const phone = intro?.querySelector('.phone');
   if (!intro || !stage) return;
   let raf = 0;
+  let mx = 0;
+  let my = 0;
+  let tx = 0;
+  let ty = 0;
 
   const frame = () => {
     raf = 0;
+    mx += (tx - mx) * 0.08;
+    my += (ty - my) * 0.08;
+    deck?.style.setProperty('--mx', mx.toFixed(4));
+    deck?.style.setProperty('--my', my.toFixed(4));
     if (sceneMQ.matches) {
       const r = intro.getBoundingClientRect();
       const span = r.height - innerHeight;
@@ -61,11 +70,24 @@ function initIntro() {
       stage.style.removeProperty('--d');
       stage.classList.remove('is-past', 'is-lessons');
     }
+    if (Math.abs(tx - mx) > 0.001 || Math.abs(ty - my) > 0.001) request();
   };
   const request = () => {
     if (!raf) raf = requestAnimationFrame(frame);
   };
 
+  if (!reduce.matches) {
+    addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        tx = e.clientX / innerWidth - 0.5;
+        ty = e.clientY / innerHeight - 0.5;
+        request();
+      },
+      { passive: true },
+    );
+  }
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   sceneMQ.addEventListener('change', request);
