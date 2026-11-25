@@ -1890,12 +1890,15 @@ a:hover {
   white-space: nowrap;
   user-select: none;
 }
+/* vzor se kreslí jen do rámečku písma: rámeček je proto větší než písmena (řádkování 0,85 by jinak
+   ořízlo vršky „A“, „I“ a „k“ a patky po stranách), záporné okraje vrací rozložení, kde bylo */
 .wordmark span {
   display: inline-block;
-  padding-bottom: 0.06em;
+  padding: 0.16em 0.06em 0.08em;
+  margin: -0.16em -0.06em -0.02em;
   color: transparent;
   background-color: var(--indigo);
-  background-size: 56px;
+  background-size: clamp(24px, 4vw, 56px);
   -webkit-background-clip: text;
   background-clip: text;
 }
